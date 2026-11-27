@@ -2,7 +2,7 @@
 
 模型檔太大，沒有放進 Git，請從雲端下載。
 
-- **下載連結：〔待填：雲端連結〕**
+- **下載連結：<https://drive.google.com/file/d/1-FOk2jRePEiJPqy4uiZx-I6c1HKmk4hS/view?usp=sharing>**
 - 壓縮檔：`aicup2026-go-player-id_weights.zip`（約 316MB）。SHA-256：`1470a432470ceceb06ed51914a1f39737a538d7dacf552491858325868757589`
 
 在專案根目錄解壓縮，檔案會放到 `weights/`：
