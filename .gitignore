@@ -1,0 +1,10 @@
+data
+runs/
+submissions*/
+weights/*.pt
+.venv/
+__pycache__/
+*.pyc
+rank_trunk/models/
+report/analysis.json
+report/*.docx

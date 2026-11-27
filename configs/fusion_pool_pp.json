@@ -1,0 +1,22 @@
+{
+ "weights": {
+  "ret": 0.5,
+  "mean": 3.0,
+  "kde": 1.0,
+  "pp": 1.5
+ },
+ "ns_weights": [
+  0.0,
+  1.5,
+  0.25,
+  2.0,
+  2.0,
+  0.0,
+  1.0,
+  1.5,
+  0.0
+ ],
+ "note": "fusion_pool + \u73a9\u5bb6\u689d\u4ef6\u843d\u5b50\u6a21\u578b pp 1.5\uff08\u81ea\u6211\u9a57\u8b49 Public +0.008\u3001Private +0.01\uff09",
+ "csls_k": 10,
+ "csls_lambda": 0.75
+}
