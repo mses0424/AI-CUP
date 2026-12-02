@@ -31,9 +31,9 @@
    "title": "壹、環境",
    "body": [
     "本隊的開發與執行環境為 Ubuntu 24.04.3 LTS 作業系統。硬體是一台工作站，配備兩張 NVIDIA GeForce RTX 2080 Ti 顯示卡（各 11 GB 顯示記憶體）、6 核心 CPU 與 30 GB 主記憶體；兩張顯示卡分別訓練 Public 與 Private 兩個候選池的模型。",
-    "程式語言為 Python 3.13.5，主要套件如下：PyTorch 2.5.1（CUDA 12.1；Paszke et al., 2019）用於所有神經網路的訓練與推論；NumPy 2.2 與 pandas 2.2 用於資料處理與讀寫官方 CSV 檔；SciPy 1.14 的稀疏矩陣用於檢索分支打分；numba 0.62 用於加速圍棋規則回放與特徵抽取；sgfmill 只用於單元測試，驗證本隊自行實作的棋盤規則。",
+    "程式語言為 Python 3.13.5，主要套件如下：PyTorch 2.5.1（CUDA 12.1）用於所有神經網路的訓練與推論；NumPy 2.2 與 pandas 2.3 用於資料處理與讀寫官方 CSV 檔；SciPy 1.16 的稀疏矩陣用於檢索分支打分；numba 0.68 用於加速圍棋規則回放與特徵抽取；sgfmill 只用於單元測試，驗證本隊自行實作的棋盤規則。",
     "預訓練模型：無。額外資料集：無。本隊所有模型，包括分棋力落子模型、風格編碼器、大型編碼器、棋力條件落子骨幹與玩家偏好頭，都只使用主辦單位提供的官方訓練集（1,000,000 盤、8,007 位玩家）從頭訓練，沒有使用 KataGo 等外部權重，也沒有使用任何外部棋譜。其中「棋力條件落子骨幹」是本隊參加同一競賽另一子題（棋力預測）時訓練的模型，訓練資料同樣只有本競賽的官方訓練集。",
-    "生成式 AI 使用說明：本隊使用 Anthropic 公司的 Claude Code（Anthropic, 2026；在終端機中執行的程式設計助理）。用途包括提出方法構想與實驗設計、撰寫與修改本專案程式碼、撰寫訓練排程腳本並監看訓練過程、整理實驗紀錄與數據，以及協助撰寫本報告初稿與繪製報告中的圖表。是否採用某個方法、上傳哪一份預測檔，皆由隊員決定；報告中的數據都來自實際執行的程式輸出。最終預測檔完全由程式自動產生，沒有人工標註任何測試資料，也沒有讓生成式 AI 直接判讀測試題。"
+    "生成式 AI 使用說明：本隊使用 Anthropic 公司的 Claude Code（Anthropic, 2026；在終端機中執行的程式設計助理）。用途包括提出方法構想、撰寫與修改本專案程式碼、撰寫訓練排程腳本並監看訓練過程、整理實驗紀錄與數據，以及協助撰寫本報告初稿。是否採用某個訓練方法、參數與策略調整等，由隊員決定；報告中的數據都來自實際執行的程式輸出。"
    ]
   },
   {
@@ -51,7 +51,7 @@
     },
     {
      "lead": "（二）風格編碼器 mean、kde：",
-     "text": "每一手（最多 240 手）是一個 token，由下列嵌入相加：落點、手數、是否己方、黑白、氣數、提子數、規則旗標、與前兩手的相對位移、以落點為中心的 9×9 局部棋形（三層卷積），以及「落子品質」。落子品質來自一個小型分棋力落子模型（殘差網路，He et al., 2016；8 個殘差塊、64 通道、0.63M 參數），即這手棋在弱（C 級）與強（5D）棋手模型下的機率與名次，分桶後嵌入。token 序列送入 6 層 Transformer（Vaswani et al., 2017；寬度 384、8 頭），以 4 個可學習種子向量做注意力池化，經兩層 MLP 得到 512 維向量，再經 BNNeck（Luo et al., 2019；不含仿射參數的批次正規化）扣掉所有棋局共有的分量，最後 L2 正規化。編碼器共 11.85M 參數，訓練時另接每類 3 個子中心的 Sub-center ArcFace 分類頭（Deng et al., 2020）。打分時，mean 是查詢平均向量與候選平均向量的餘弦相似度；kde 是每盤查詢對候選每盤棋的相似度做核密度估計（β = 24）後的平均對數似然，能保留同一人多種下法的分布。推論時平均 4 種 D4 對稱變換的結果（TTA）。"
+     "text": "每一手（最多 240 手）是一個 token，由下列嵌入相加：落點、手數、是否己方、黑白、氣數、提子數、規則旗標、與前兩手的相對位移、以落點為中心的 9×9 局部棋形（三層卷積），以及「落子品質」。落子品質來自一個小型分棋力落子模型（8 個殘差塊、64 通道、0.63M 參數），即這手棋在弱（C 級）與強（5D）棋手模型下的機率與名次，分桶後嵌入。token 序列送入 6 層 Transformer（Vaswani et al., 2017；寬度 384、8 頭），以 4 個可學習種子向量做注意力池化，經兩層 MLP 得到 512 維向量，再經 BNNeck（Luo et al., 2019；不含仿射參數的批次正規化）扣掉所有棋局共有的分量，最後 L2 正規化。編碼器共 11.85M 參數，訓練時另接每類 3 個子中心的 Sub-center ArcFace 分類頭（Deng et al., 2020）。打分時，mean 是查詢平均向量與候選平均向量的餘弦相似度；kde 是每盤查詢對候選每盤棋的相似度做核密度估計（β = 24）後的平均對數似然，能保留同一人多種下法的分布。推論時平均 4 種 D4 對稱變換的結果（TTA）。"
     },
     {
      "lead": "（三）大型編碼器：",
@@ -141,7 +141,7 @@
    "body": [
     {
      "lead": "資料解析：",
-     "text": "官方 CSV（格式見主辦單位教學範例，AILAB-NDHU, 2026）中的 SGF 棋譜由本隊自行撰寫的解析器轉成緊湊的陣列格式，存下每一手的落點、顏色，以及以 numba 回放圍棋規則所得的提子數、氣數與規則旗標。訓練集共 1,000,000 盤、8,007 位玩家；原測試集每池 400 位候選 × 100 盤、400 題；新增測試集每池 600 位候選 × 10 盤、400 題（1、2、3、5 盤各 100 題）。主辦單位 2026 年 11 月 2 日釋出的 v1.1 資料只在 SGF 根節點補上讓子數 HD，其餘欄位與棋步逐列相同，我們把讓子數另存，不影響既有模型。同一玩家代號出現在不同檔案時，視為同一位玩家。"
+     "text": "官方 CSV 中的 SGF 棋譜由本隊自行撰寫的解析器轉成緊湊的陣列格式，存下每一手的落點、顏色，以及以 numba 回放圍棋規則所得的提子數、氣數與規則旗標。訓練集共 1,000,000 盤、8,007 位玩家；原測試集每池 400 位候選 × 100 盤、400 題；新增測試集每池 600 位候選 × 10 盤、400 題（1、2、3、5 盤各 100 題）。主辦單位 2026 年 11 月 2 日釋出的 v1.1 資料只在 SGF 根節點補上讓子數 HD，其餘欄位與棋步逐列相同，我們把讓子數另存，不影響既有模型。同一玩家代號出現在不同檔案時，視為同一位玩家。"
     },
     {
      "lead": "資料檢查：",
@@ -178,7 +178,7 @@
     },
     {
      "lead": "（二）基底編碼器：",
-     "text": "使用全部 8,007 位訓練玩家，訓練 120,000 步，每批 40 位玩家 × 8 盤。最佳化器為 AdamW（Loshchilov & Hutter, 2019；學習率 3×10⁻⁴、權重衰減 0.02），前 2,000 步線性暖身，之後以餘弦排程降到 1%，並保留 EMA（0.999）權重供推論使用。損失函數為三項相加：(1) 玩家原型對比損失（參考 Snell et al., 2017）：每位玩家的 8 盤對半分成支援集與查詢集，以支援集平均向量為原型，做溫度可學習的多類別對比；(2) Sub-center ArcFace（尺度 32、邊界 0.25），權重 0.5；(3) 棋力分類輔助損失，權重 0.1。在單張 2080 Ti 上約 12 小時。"
+     "text": "使用全部 8,007 位訓練玩家，訓練 120,000 步，每批 40 位玩家 × 8 盤。最佳化器為 AdamW（學習率 3×10⁻⁴、權重衰減 0.02），前 2,000 步線性暖身，之後以餘弦排程降到 1%，並保留 EMA（0.999）權重供推論使用。損失函數為三項相加：(1) 玩家原型對比損失：每位玩家的 8 盤對半分成支援集與查詢集，以支援集平均向量為原型，做溫度可學習的多類別對比；(2) Sub-center ArcFace（尺度 32、邊界 0.25），權重 0.5；(3) 棋力分類輔助損失，權重 0.1。在單張 2080 Ti 上約 12 小時。"
     },
     {
      "lead": "（三）候選池微調 U1：",
@@ -277,19 +277,14 @@
     "外部資源：無外部棋譜、無預訓練權重、未使用 KataGo。資料僅使用主辦單位提供的官方資料集。生成式 AI 使用 Anthropic Claude Code，用途見「壹、環境」。",
     {
      "refs": [
-      "AILAB-NDHU. (2026). *AICup-2026-Tutorial* [Computer software]. GitHub. https://github.com/AILAB-NDHU/AICup-2026-Tutorial",
       "Anthropic. (2026). *Claude Code* [Computer software]. https://www.anthropic.com/claude-code",
-      "Conneau, A., Lample, G., Ranzato, M., Denoyer, L., & Jégou, H. (2018). Word translation without parallel data. In *Proceedings of the 6th International Conference on Learning Representations*. https://openreview.net/forum?id=H196sainb",
-      "Deng, J., Guo, J., Liu, T., Gong, M., & Zafeiriou, S. (2020). Sub-center ArcFace: Boosting face recognition by large-scale noisy web faces. In *Computer Vision – ECCV 2020* (pp. 741–757). Springer. https://doi.org/10.1007/978-3-030-58621-8_43",
-      "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition* (pp. 770–778). IEEE. https://doi.org/10.1109/CVPR.2016.90",
-      "Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. In *Proceedings of the 7th International Conference on Learning Representations*. https://openreview.net/forum?id=Bkg6RiCqY7",
-      "Luo, H., Gu, Y., Liao, X., Lai, S., & Jiang, W. (2019). Bag of tricks and a strong baseline for deep person re-identification. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops* (pp. 1487–1495). IEEE. https://doi.org/10.1109/CVPRW.2019.00190",
+      "Conneau, A., Lample, G., Ranzato, M., Denoyer, L., & Jégou, H. (2018). Word translation without parallel data. In *Proceedings of the 6th International Conference on Learning Representations*.",
+      "Deng, J., Guo, J., Liu, T., Gong, M., & Zafeiriou, S. (2020). Sub-center ArcFace: Boosting face recognition by large-scale noisy web faces. In *Computer Vision – ECCV 2020* (pp. 741–757). Springer.",
+      "Luo, H., Gu, Y., Liao, X., Lai, S., & Jiang, W. (2019). Bag of tricks and a strong baseline for deep person re-identification. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops* (pp. 1487–1495). IEEE.",
       "McIlroy-Young, R., Wang, R., Kleinberg, J., Sen, S., & Anderson, A. (2021). Detecting individual decision-making style: Exploring behavioral stylometry in chess. In *Advances in Neural Information Processing Systems* (Vol. 34, pp. 24482–24497). Curran Associates.",
-      "McIlroy-Young, R., Wang, R., Sen, S., Kleinberg, J., & Anderson, A. (2022). Learning models of individual behavior in chess. In *Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining* (pp. 1253–1263). ACM. https://doi.org/10.1145/3534678.3539367",
-      "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. In *Advances in Neural Information Processing Systems* (Vol. 32, pp. 8024–8035). Curran Associates.",
-      "Snell, J., Swersky, K., & Zemel, R. (2017). Prototypical networks for few-shot learning. In *Advances in Neural Information Processing Systems* (Vol. 30, pp. 4077–4087). Curran Associates.",
+      "McIlroy-Young, R., Wang, R., Sen, S., Kleinberg, J., & Anderson, A. (2022). Learning models of individual behavior in chess. In *Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining* (pp. 1253–1263). ACM.",
       "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In *Advances in Neural Information Processing Systems* (Vol. 30, pp. 5998–6008). Curran Associates.",
-      "Zhai, C., & Lafferty, J. (2001). A study of smoothing methods for language models applied to ad hoc information retrieval. In *Proceedings of the 24th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval* (pp. 334–342). ACM. https://doi.org/10.1145/383952.384019"
+      "Zhai, C., & Lafferty, J. (2001). A study of smoothing methods for language models applied to ad hoc information retrieval. In *Proceedings of the 24th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval* (pp. 334–342). ACM."
      ]
     }
    ]

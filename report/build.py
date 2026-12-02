@@ -160,14 +160,20 @@ p.add_run().add_break(WD_BREAK.PAGE)
 add(para(WD_ALIGN_PARAGRAPH.CENTER, after=10), "作者聯絡資料表", 20, bold=True)
 rows = [
     ["隊伍名稱", "", "Private Leaderboard成績", "", "Private Leaderboard名次", ""],
-    ["身分\n（隊長/隊員）", "姓名\n（中英皆需填寫）", "學校＋系所中文全稱", "學校＋系所英文全稱", "電話", "E-mail"],
+    ["身分\n（隊長/隊員）",
+     "姓名\n（中英皆需填寫）\n（英文寫法為名, 姓，例：Xiao-Ming, Wu，名須加連字號，姓前須加逗號）",
+     "學校＋系所中文全稱\n（請填寫完整全名，勿縮寫）\n（社會人士請寫公司＋職稱）",
+     "學校＋系所英文全稱\n（請填寫完整全名，勿縮寫）\n（社會人士請寫公司＋職稱）", "電話", "E-mail"],
     ["隊長", "", "", "", "", ""], ["隊員1", "", "", "", "", ""], ["隊員2", "", "", "", "", ""],
     ["隊員3", "", "", "", "", ""], ["隊員4", "", "", "", "", ""],
 ]
 make_table(rows, [2.0, 3.0, 2.6, 3.0, 1.8, 2.43], size=10, align=WD_ALIGN_PARAGRAPH.CENTER,
-           heights=[1.0, 1.4] + [1.3] * 5, head_cells=lambda i, j: i == 1 or (i == 0 and j % 2 == 0))
-add(para(WD_ALIGN_PARAGRAPH.LEFT, before=8),
-    "★註：請確認上述資料與 AI CUP 報名系統中填寫之內容相同；獎狀製作依報名系統中填寫的內容為準。", 10)
+           heights=[1.0, 3.6] + [1.3] * 5, head_cells=lambda i, j: i == 1 or (i == 0 and j % 2 == 0))
+add(para(WD_ALIGN_PARAGRAPH.JUSTIFY, before=8),
+    "★註1：請確認上述資料與AI CUP報名系統中填寫之內容相同。自2023年起，獎狀製作將依據報名系統中填寫內容為準，"
+    "有特殊狀況需修正者，請主動於報告繳交期限內來信moe.ai.ncu@gmail.com。報告繳交截止時間後將不予修改。")
+add(para(WD_ALIGN_PARAGRAPH.JUSTIFY, before=4),
+    "★註2：報告word檔名請統一格式為：「TEAM_？？？？_圍棋棋力與風格預測競賽—競賽一：從圍棋棋譜集辨識玩家」")
 
 # 頁碼
 fp = sec.footer.paragraphs[0]
