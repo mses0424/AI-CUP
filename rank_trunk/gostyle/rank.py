@@ -39,7 +39,7 @@ def validation_players(store, fold=0):
 def make_questions(store, players, per_player, rng, sizes=QUESTION_SIZES, allowed=None):
     """每位玩家抽 per_player 題，規則照正式題：每題 5/10/15/20 局、同一題全部同一執色。
 
-    allowed：只從這些棋局出題（例如排除正式題沒有的讓子棋，或只用算過 KataGo 特徵的棋局）。
+    allowed：只從這些棋局出題（例如排除正式題沒有的讓子棋）。
 
     回傳 games（list of 索引陣列）、label（等級）、group（玩家編號，交叉驗證依此分組）。
     """
