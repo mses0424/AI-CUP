@@ -277,19 +277,19 @@
     "外部資源：無外部棋譜、無預訓練權重、未使用 KataGo。資料僅使用主辦單位提供的官方資料集。生成式 AI 使用 Anthropic Claude Code，用途見「壹、環境」。",
     {
      "refs": [
-      "AILAB-NDHU. (2026). AICup-2026-Tutorial [Computer software]. GitHub. https://github.com/AILAB-NDHU/AICup-2026-Tutorial",
-      "Anthropic. (2026). Claude Code [Computer software]. https://www.anthropic.com/claude-code",
-      "Conneau, A., Lample, G., Ranzato, M., Denoyer, L., & Jégou, H. (2018). Word translation without parallel data. In International Conference on Learning Representations.",
-      "Deng, J., Guo, J., Liu, T., Gong, M., & Zafeiriou, S. (2020). Sub-center ArcFace: Boosting face recognition by large-scale noisy web faces. In Computer Vision – ECCV 2020 (pp. 741–757). Springer. https://doi.org/10.1007/978-3-030-58621-8_43",
-      "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (pp. 770–778).",
-      "Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. In International Conference on Learning Representations.",
-      "Luo, H., Gu, Y., Liao, X., Lai, S., & Jiang, W. (2019). Bag of tricks and a strong baseline for deep person re-identification. In 2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (pp. 1487–1495). https://doi.org/10.1109/CVPRW.2019.00190",
-      "McIlroy-Young, R., Wang, R., Kleinberg, J., Sen, S., & Anderson, A. (2021). Detecting individual decision-making style: Exploring behavioral stylometry in chess. In Advances in Neural Information Processing Systems 34.",
-      "McIlroy-Young, R., Wang, R., Sen, S., Kleinberg, J., & Anderson, A. (2022). Learning models of individual behavior in chess. In Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (pp. 1253–1263). https://doi.org/10.1145/3534678.3539367",
-      "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., … Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. In Advances in Neural Information Processing Systems 32.",
-      "Snell, J., Swersky, K., & Zemel, R. (2017). Prototypical networks for few-shot learning. In Advances in Neural Information Processing Systems 30.",
-      "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In Advances in Neural Information Processing Systems 30.",
-      "Zhai, C., & Lafferty, J. (2001). A study of smoothing methods for language models applied to ad hoc information retrieval. In Proceedings of the 24th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (pp. 334–342). https://doi.org/10.1145/383952.384019"
+      "AILAB-NDHU. (2026). *AICup-2026-Tutorial* [Computer software]. GitHub. https://github.com/AILAB-NDHU/AICup-2026-Tutorial",
+      "Anthropic. (2026). *Claude Code* [Computer software]. https://www.anthropic.com/claude-code",
+      "Conneau, A., Lample, G., Ranzato, M., Denoyer, L., & Jégou, H. (2018). Word translation without parallel data. In *Proceedings of the 6th International Conference on Learning Representations*. https://openreview.net/forum?id=H196sainb",
+      "Deng, J., Guo, J., Liu, T., Gong, M., & Zafeiriou, S. (2020). Sub-center ArcFace: Boosting face recognition by large-scale noisy web faces. In *Computer Vision – ECCV 2020* (pp. 741–757). Springer. https://doi.org/10.1007/978-3-030-58621-8_43",
+      "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition* (pp. 770–778). IEEE. https://doi.org/10.1109/CVPR.2016.90",
+      "Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. In *Proceedings of the 7th International Conference on Learning Representations*. https://openreview.net/forum?id=Bkg6RiCqY7",
+      "Luo, H., Gu, Y., Liao, X., Lai, S., & Jiang, W. (2019). Bag of tricks and a strong baseline for deep person re-identification. In *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops* (pp. 1487–1495). IEEE. https://doi.org/10.1109/CVPRW.2019.00190",
+      "McIlroy-Young, R., Wang, R., Kleinberg, J., Sen, S., & Anderson, A. (2021). Detecting individual decision-making style: Exploring behavioral stylometry in chess. In *Advances in Neural Information Processing Systems* (Vol. 34, pp. 24482–24497). Curran Associates.",
+      "McIlroy-Young, R., Wang, R., Sen, S., Kleinberg, J., & Anderson, A. (2022). Learning models of individual behavior in chess. In *Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining* (pp. 1253–1263). ACM. https://doi.org/10.1145/3534678.3539367",
+      "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. In *Advances in Neural Information Processing Systems* (Vol. 32, pp. 8024–8035). Curran Associates.",
+      "Snell, J., Swersky, K., & Zemel, R. (2017). Prototypical networks for few-shot learning. In *Advances in Neural Information Processing Systems* (Vol. 30, pp. 4077–4087). Curran Associates.",
+      "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In *Advances in Neural Information Processing Systems* (Vol. 30, pp. 5998–6008). Curran Associates.",
+      "Zhai, C., & Lafferty, J. (2001). A study of smoothing methods for language models applied to ad hoc information retrieval. In *Proceedings of the 24th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval* (pp. 334–342). ACM. https://doi.org/10.1145/383952.384019"
      ]
     }
    ]

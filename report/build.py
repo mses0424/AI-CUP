@@ -28,10 +28,12 @@ sec.top_margin = sec.bottom_margin = Cm(2.54)
 sec.left_margin, sec.right_margin = Cm(3.17), Cm(3.0)
 
 
-def set_font(run, size=BODY, bold=False, highlight=False):
+def set_font(run, size=BODY, bold=False, highlight=False, italic=False):
     run.font.name = "Times New Roman"
     run.font.size = Pt(size)
     run.font.bold = bold
+    if italic:
+        run.font.italic = True
     rpr = run._element.get_or_add_rPr()
     fonts = rpr.find(qn("w:rFonts"))
     if fonts is None:
@@ -130,7 +132,10 @@ def body(item):
         para(after=6)
     elif "refs" in item:
         for r in item["refs"]:
-            add(para(WD_ALIGN_PARAGRAPH.LEFT, left=24, hanging=24, after=3), r)
+            rp = para(WD_ALIGN_PARAGRAPH.LEFT, left=24, hanging=24, after=3)
+            for i, seg in enumerate(r.split("*")):  # APA：*...* 內為斜體（書名、會議論文集名、軟體名）
+                if seg:
+                    set_font(rp.add_run(seg), BODY, italic=(i % 2 == 1))
     else:
         p = para(first=24)
         add(p, item["lead"], bold=True)
