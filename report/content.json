@@ -268,7 +268,7 @@
      "lead": "Github連結：",
      "text": "https://github.com/mses0424/AI-CUP"
     },
-    "程式碼包含資料處理、訓練流程與預測的完整程式，並附 README.md，說明環境安裝、各檔案的輸入輸出與重現步驟；模型權重因檔案較大放在雲端，下載連結列於 weights/README.md。重現腳本 run_final.sh 依序執行 prepare（資料轉換）→ policy（落子品質模型與特徵）→ base（基底編碼器）→ old（原測試集預測）→ pool（候選池微調）→ policy_fold0 與 big（大型編碼器）→ trunk（棋力條件落子骨幹）→ pp（玩家偏好頭與棋力似然）→ submit（融合並輸出 1,600 列上傳檔，含格式檢查）。我們已用這份程式搭配原模型重跑，Private 排行榜用到的兩個部分與原測試集 Public 部分都和上傳檔逐字相同；新增測試集 Public 部分所用的大型編碼器權重需依腳本重新訓練。"
+    "程式碼包含資料處理、訓練流程與預測的完整程式，並附 README.md，說明環境安裝、各檔案的輸入輸出與重現步驟；模型權重因檔案較大放在雲端，下載連結列於 weights/README.md。重現腳本 run_final.sh 依序執行 prepare（資料轉換）→ policy（落子品質模型與特徵）→ base（基底編碼器）→ old（原測試集預測）→ pool（候選池微調）→ policy_fold0 與 big（大型編碼器）→ trunk（棋力條件落子骨幹）→ pp（玩家偏好頭與棋力似然）→ submit（融合並輸出 1,600 列上傳檔，含格式檢查）。我們已用這份程式搭配原模型重跑（PyTorch 2.5.1），Private 排行榜用到的兩個部分與原測試集 Public 部分都和上傳檔逐字相同；新增測試集 Public 部分所用的大型編碼器權重需依腳本重新訓練。"
    ]
   },
   {

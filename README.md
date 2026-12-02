@@ -119,7 +119,7 @@ bash run_final.sh release     # 產生 submissions/submission_player.csv
 ```
 
 - `release` 預設直接讀 `scores/` 的 pp 分數；加 `RECOMPUTE_PP=1` 會用 `weights/pp_a_head.pt` 重算。
-- 已驗證產生的 `pub_`、`priv_`、`priv2_` 三部分，與計分上傳檔逐字相同，Private 排行榜用到的兩部分都包含在內。
+- 已驗證：以 PyTorch 2.5.1 執行時，產生的 `pub_`、`priv_`、`priv2_` 三部分與計分上傳檔逐字相同，Private 排行榜用到的兩部分都包含在內。改用較新版 PyTorch（實測 2.15）時，因浮點運算的細微差異，少數題目分數接近的第 2–5 名會互換順序，第 1 名完全相同。
 - `pub2_` 部分少了已不存在的大型編碼器，因此會是「U1 + pp」版本，與計分版本不同。
 
 ### B. 從頭訓練
