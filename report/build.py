@@ -152,7 +152,7 @@ for s in C["sections"]:
 # 作者聯絡資料表（依官方範本欄位；個資由隊員自行填寫）
 p = para(after=0)
 p.add_run().add_break(WD_BREAK.PAGE)
-add(para(WD_ALIGN_PARAGRAPH.CENTER, after=10), "作者聯絡資料表", 16, bold=True)
+add(para(WD_ALIGN_PARAGRAPH.CENTER, after=10), "作者聯絡資料表", 20, bold=True)
 rows = [
     ["隊伍名稱", "", "Private Leaderboard成績", "", "Private Leaderboard名次", ""],
     ["身分\n（隊長/隊員）", "姓名\n（中英皆需填寫）", "學校＋系所中文全稱", "學校＋系所英文全稱", "電話", "E-mail"],

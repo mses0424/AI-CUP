@@ -99,7 +99,13 @@ python3 -m venv --system-site-packages .venv
 
 ## 執行
 
-把官方 CSV（訓練集、11/04 測試集、11/11 新增測試集）放進 `data/raw/`。
+把官方 CSV（訓練集、11/04 測試集、11/11 新增測試集）放進 `data/raw/`（可含子資料夾，程式會遞迴搜尋）：
+
+```bash
+mkdir -p data/raw
+# 需要的檔名：train_*.csv、player_identification_candidates_{public,private}.csv、
+# player_identification_test_{public,private}.csv，以及新增測試集的 candidates2／test2 版本
+```
 
 ### A. 用已訓練模型直接產生上傳檔（約 1 小時）
 
